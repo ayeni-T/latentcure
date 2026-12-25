@@ -1,0 +1,12 @@
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+*.Rcheck/
+latentcure_*.tar.gz
+analysis/logs/
+analysis/results/
+analysis/results2/
+analysis/results3/
+analysis/figdata2/
+*.rds

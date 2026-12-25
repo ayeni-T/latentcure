@@ -1,0 +1,4 @@
+E1684 max follow-up: 9.64 years
+top2 BMT: weibull, gengamma
+top2 E1684: gengamma, lognormal
+top2 Wilms: lognormal, gengamma

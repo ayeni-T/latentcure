@@ -1,10 +1,15 @@
 Package: latentcure
 Type: Package
-Title: Identifiability Diagnostics and Design for Latent-Cause Cure
-        Models
+Title: Identifiability Diagnostics and Design for Latent-Cause Cure Models
 Version: 0.4.1
-Authors@R: person("Taiwo", "Ayeni", email = "ayenitaiwomichael24@gmail.com",
-    role = c("aut", "cre"), comment = c(ORCID = "0000-0002-6823-1417"))
+Authors@R: c(
+    person("Taiwo M.", "Ayeni", email = "ayenitaiwomichael24@gmail.com",
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0002-6823-1417")),
+    person("Yichuan", "Zhao", email = "yichuan@gsu.edu", role = "aut",
+           comment = c(ORCID = "0000-0002-5069-1968")),
+    person("Saralees", "Nadarajah", email = "mbbsssn2@manchester.ac.uk",
+           role = "aut",
+           comment = c(ORCID = "0000-0002-0481-0372")))
 Description: Fits promotion-time (Poisson) and dispersed (negative-binomial and
     binomial-type) latent-cause cure models with parametric latency, and reports
     how much information the data carry about the latent-cause law and the cure
@@ -22,7 +27,5 @@ Imports: survival, stats, utils
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
-NeedsCompilation: no
-Packaged: 2026-12-25 00:31:15 UTC; root
-Author: Taiwo Ayeni [aut, cre] (ORCID: <https://orcid.org/0000-0002-6823-1417>)
-Maintainer: Taiwo Ayeni <ayenitaiwomichael24@gmail.com>
+URL: https://github.com/ayeni-T/latentcure
+BugReports: https://github.com/ayeni-T/latentcure/issues

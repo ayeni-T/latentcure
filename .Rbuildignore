@@ -1,0 +1,8 @@
+^analysis$
+^LICENSE$
+^\.gitignore$
+^README\.md$
+^.*\.Rproj$
+^\.Rproj\.user$
+^CITATION\.cff$
+^\.zenodo\.json$

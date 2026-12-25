@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "latentcure: Identifiability Diagnostics and Design for Latent-Cause Cure Models"
+version: 0.4.1
+date-released: 2026-12-24
+license: GPL-3.0-or-later
+repository-code: "https://github.com/ayeni-T/latentcure"
+authors:
+  - family-names: Ayeni
+    given-names: Taiwo M.
+    orcid: "https://orcid.org/0000-0002-6823-1417"
+    affiliation: "Department of Mathematics and Statistics, Georgia State University"
+  - family-names: Zhao
+    given-names: Yichuan
+    orcid: "https://orcid.org/0000-0002-5069-1968"
+    affiliation: "Department of Mathematics and Statistics, Georgia State University"
+  - family-names: Nadarajah
+    given-names: Saralees
+    orcid: "https://orcid.org/0000-0002-0481-0372"
+    affiliation: "Department of Mathematics, University of Manchester"
+keywords:
+  - survival analysis
+  - cure models
+  - cure fraction
+  - promotion-time cure model
+  - efficient information
+  - clinical trial design
+  - R

@@ -1,0 +1,33 @@
+{
+  "title": "latentcure: Identifiability Diagnostics and Design for Latent-Cause Cure Models (R package)",
+  "description": "R package for latent-cause (promotion-time) cure models with parametric latency (Weibull, lognormal, log-logistic, generalized gamma). It fits Poisson and dispersed latent-count models; reports the efficient information about the latent-count parameter and diagnoses near-redundancy; tests the Poisson law by asymptotic likelihood-ratio, efficient-score and parametric-bootstrap tests; gives cure-fraction, survival and restricted-mean contrasts with bounded and profile-likelihood intervals; and provides the follow-up inflation factor, the follow-up required for a target precision and a two-arm sample-size formula for a difference in cure fractions. The analysis/ folder contains the scripts, batch files and summary outputs that reproduce the tables and figures of an accompanying manuscript (in preparation).",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Ayeni, Taiwo M.",
+      "affiliation": "Department of Mathematics and Statistics, Georgia State University",
+      "orcid": "0000-0002-6823-1417"
+    },
+    {
+      "name": "Zhao, Yichuan",
+      "affiliation": "Department of Mathematics and Statistics, Georgia State University",
+      "orcid": "0000-0002-5069-1968"
+    },
+    {
+      "name": "Nadarajah, Saralees",
+      "affiliation": "Department of Mathematics, University of Manchester",
+      "orcid": "0000-0002-0481-0372"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "survival analysis",
+    "cure models",
+    "cure fraction",
+    "promotion-time cure model",
+    "efficient information",
+    "clinical trial design",
+    "R package"
+  ],
+  "version": "0.4.1"
+}
