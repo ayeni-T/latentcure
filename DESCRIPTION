@@ -1,0 +1,28 @@
+Package: latentcure
+Type: Package
+Title: Identifiability Diagnostics and Design for Latent-Cause Cure
+        Models
+Version: 0.4.1
+Authors@R: person("Taiwo", "Ayeni", email = "ayenitaiwomichael24@gmail.com",
+    role = c("aut", "cre"), comment = c(ORCID = "0000-0002-6823-1417"))
+Description: Fits promotion-time (Poisson) and dispersed (negative-binomial and
+    binomial-type) latent-cause cure models with parametric latency, and reports
+    how much information the data carry about the latent-cause law and the cure
+    fraction. Provides the efficient fraction of the dispersion parameter, an
+    asymptotic, an efficient-score and a parametric-bootstrap test of the Poisson law, cure-fraction,
+    survival and restricted-mean contrasts with bounded intervals, profile-likelihood
+    intervals for differences in cure fractions, the follow-up
+    inflation factor and the follow-up needed for a target precision, and a two-arm
+    sample-size formula for a difference in cure fractions. Latency may be Weibull,
+    lognormal, log-logistic or generalized gamma.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: survival, stats, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
+NeedsCompilation: no
+Packaged: 2026-12-25 00:31:15 UTC; root
+Author: Taiwo Ayeni [aut, cre] (ORCID: <https://orcid.org/0000-0002-6823-1417>)
+Maintainer: Taiwo Ayeni <ayenitaiwomichael24@gmail.com>
