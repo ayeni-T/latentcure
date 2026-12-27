@@ -19,7 +19,7 @@
 #' }
 #' @keywords internal
 #' @importFrom survival Surv
-#' @importFrom stats optim optimHess model.matrix model.frame model.response pnorm qnorm dnorm pgamma qgamma update
+#' @importFrom stats optim optimHess model.matrix model.frame model.response pnorm qnorm dnorm pgamma qgamma update pchisq qchisq
 #'   plogis qlogis dlogis pchisq integrate rnorm median coef vcov logLik setNames delete.response terms
 #' @importFrom utils head
 "_PACKAGE"
