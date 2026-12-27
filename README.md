@@ -55,7 +55,7 @@ The `analysis/` folder holds the scripts that reproduce every table and figure o
 
 > Ayeni, T. M., Zhao, Y. and Nadarajah, S. Near-redundancy and cure-fraction inference in latent-cause survival models: implications for clinical trial design. (Manuscript in preparation.)
 
-Scripts `01`–`07` produce the theory tables, the main simulation studies (S, D, L, B, X), the real-data analyses and the bootstrap tests (latentcure 0.3.0); scripts `08`–`11` produce the checks of numerical bounds, bootstrap diagnostics and the efficient-score test (studies N, T, Z) and the profile-likelihood intervals (latentcure 0.4.0); scripts `12`–`13` compare 0.4.0 with 0.4.1 and recompute the profiles under 0.4.1; script `14` draws Figures 1–4.
+Scripts `01`–`07` produce the theory tables, the main simulation studies (S, D, L, B, X), the real-data analyses and the bootstrap tests (latentcure 0.3.0); scripts `08`–`11` produce the checks of numerical bounds, bootstrap diagnostics and the efficient-score test (studies N, T, Z) and the profile-likelihood intervals (latentcure 0.4.0); scripts `12`–`13` compare 0.4.0 with 0.4.1 and recompute the profiles under 0.4.1; script `14` draws Figures 1–4; scripts `15`–`19` validate version 0.4.1 against the earlier versions and re-run the generalized-gamma scenarios of study X (Table B9 of the paper).
 
 See `analysis/README.md`.
 

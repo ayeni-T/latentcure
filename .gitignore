@@ -10,3 +10,8 @@ analysis/results2/
 analysis/results3/
 analysis/figdata2/
 *.rds
+analysis/results41/
+analysis/results2_041/
+analysis/val_gg/
+analysis/val_tasks.csv
+analysis/valX_tasks.csv

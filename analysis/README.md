@@ -18,9 +18,14 @@ Run from this folder (`analysis/`) after installing the package from the reposit
 | `scripts/12_compare_041.R` | latentcure 0.4.0 against 0.4.1 on all real-data fits and 1600 simulated data sets: `compare_041_real.csv`, `compare_041_sim.csv` | Section 5.1 |
 | `scripts/13_profiles_041.R` | Profile-likelihood intervals under 0.4.1: `tables4/` | Section 6 |
 | `scripts/14_figures.R` | Figures 1–4 in this folder (`fig1_theory.png` … `fig4_followup.png`) | Figures 1–4 |
+| `scripts/15_val041_NTZ.R` | Paired re-run of studies N, T and Z under 0.4.1 with the same seeds: `results41/` | Table B9 |
+| `scripts/16_val041_gengamma.R` | Generalized-gamma fits under 0.4.0 and 0.4.1 on the same data: `val_gg/` | Table B9 |
+| `scripts/17_compare_val041.R` | Paired comparison with the stored 0.4.0 replicates: `val_N.csv`, `val_T.csv`, `val_Z.csv`, `val_GG.csv` | Table B9 |
+| `scripts/18_val041_X.R` | Study X under 0.4.1: generalized-gamma cells in full, other cells first 1250 replicates: `results2_041/` | Tables 3(b), B3, B9 |
+| `scripts/19_compare_val041_X.R` | Paired comparison with the 0.3.0 replicates; 0.4.1 summaries of the generalized-gamma cells: `valX_paired.csv`, `valX_summary_041.csv` | Tables 3(b), B3, B9 |
 | `scripts/*.slurm` | SLURM batch files used on the Georgia State ARCTIC cluster | |
 
-`output/` holds the summaries reported in the paper (the copies returned from the cluster) and `figures/` the four figures. The per-replicate result folders (`results/`, `results2/`, `results3/`) are not stored in the repository.
+`output/` holds the summaries reported in the paper (in `summary_X.csv` the 12 generalized-gamma cells are from 0.4.1, marked in the `software` column; `output/validation_041/` holds the outputs of scripts 15–19) (the copies returned from the cluster) and `figures/` the four figures. The per-replicate result folders (`results/`, `results2/`, `results3/`) are not stored in the repository.
 
 ## Real data and theory (about 1–3 hours on one core)
 
@@ -73,8 +78,35 @@ Rscript scripts/14_figures.R
 
 Approximate cost: studies N, T and Z about 50 CPU-hours in all, mostly study T.
 
+## Validation of 0.4.1 (scripts 15–19)
+
+After the software check, run from this folder with 0.4.0 in the default library and 0.4.1 in `~/R/lib041`
+(the stored `results2/` and `results3/` replicates are needed for the paired comparisons):
+
+```bash
+R_LIBS=~/R/lib041 Rscript scripts/15_val041_NTZ.R setup        # 272 tasks
+sbatch --array=1-272 scripts/run_val041_NTZ.slurm
+sbatch scripts/run_val041_gengamma.slurm
+R_LIBS=~/R/lib041 Rscript scripts/18_val041_X.R setup          # 96 tasks
+sbatch --array=1-96 scripts/run_val041_X.slurm
+# when all jobs have finished
+Rscript scripts/17_compare_val041.R
+R_LIBS=~/R/lib041 Rscript scripts/19_compare_val041_X.R
+```
+
 ## Software versions
 
-The results in the paper were produced with R 4.4.3 on the Georgia State ARCTIC cluster, `survival` 3.8-12, `KMsurv` 0.1-6 and latentcure 0.3.0 (scripts 01–07), 0.4.0 (scripts 08–11) and 0.4.1 (scripts 12–13). Version 0.4.1 forms theta0 * G on the log scale; in 0.4.0 the latency distribution function G could underflow to zero at extreme parameter values. Script 12 shows that 0.4.1 reproduces all 24 real-data fits to within 1e-9 in log-likelihood, apart from one dispersed fit that changed by 0.003, and changes no test decision in 1600 simulated data sets (largest change in the likelihood-ratio statistic 0.009), so installing from this repository reproduces every reported result.
+| Results | latentcure version |
+| --- | --- |
+| Studies S1–S3, D, L, B (scripts 01–07) | 0.3.0 |
+| Study X, non-generalized-gamma scenarios | 0.3.0, with paired validation under 0.4.1 (1250 replicates per cell) |
+| Study X, generalized-gamma scenarios | 0.4.1 (re-run in full, script 18) |
+| Studies N, T and Z (scripts 08–11) | 0.4.0, with targeted validation under 0.4.1 (script 15) |
+| Clinical fits | 0.3.0 and 0.4.0, reproduced with 0.4.1; profile intervals and multi-start checks with 0.4.1 (scripts 12–13) |
 
-The full session under latentcure 0.4.1 is in `sessionInfo.txt`.
+Version 0.4.1 evaluates theta0 * G on the logarithmic scale to mitigate numerical underflow at extreme parameter
+values. The earlier versions (0.3.0 and 0.4.0 share the same likelihood code) could return spuriously large
+log-likelihoods for generalized-gamma fits; in the paired re-runs no test decision changed in studies N and Z or in
+the non-generalized-gamma cells of study X, and one of 4000 bootstrap decisions changed in study T (Table B9 of the
+paper). R 4.4.3, `survival` 3.8-12 and `KMsurv` 0.1-6 were used on the Georgia State ARCTIC cluster; the full session
+under 0.4.1 is in `sessionInfo.txt`.
