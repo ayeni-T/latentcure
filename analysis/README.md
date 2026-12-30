@@ -83,5 +83,7 @@ the text that is not in the results.
 - `compare6_summary.csv`: paired comparison with the earlier versions (Table S38).
 - `design6_*.csv`, `tasks6_*.csv`, `design7_*.csv`, `tasks7_*.csv`: simulation designs and task lists.
 
+`archive_earlier_versions/` keeps the scripts and outputs of the rounds run with versions 0.3.0–0.4.1, for provenance only; nothing in the paper is built from them.
+
 `figures/` holds Figures 1–5 and the values behind Figure 1; `sessionInfo.txt` the R session of the round-6 cluster
 runs.
