@@ -1,0 +1,2 @@
+"dataset","latency","LRT","p_asym","p_boot","B_used","B_requested","boot_at_bound","seconds"
+"E1684","lognormal",2.37985478047142,0.122908971990876,0.1515,1999,1999,0.0630315157578789,461.108

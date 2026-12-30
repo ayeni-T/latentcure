@@ -12,11 +12,14 @@
     if (is.null(Q) || !is.finite(Q)) stop("gengamma needs a finite shape Q")
     if (abs(Q) < 1e-4) .lat("lognormal") else {
       k <- 1 / Q^2
-      Fz <- function(z) { x <- k * exp(Q * z); if (Q > 0) pgamma(x, k) else pgamma(x, k, lower.tail = FALSE) }
       qz <- function(u) if (Q > 0) log(qgamma(u, k) / k) / Q else log(qgamma(1 - u, k) / k) / Q
-      lFz <- function(z) { lx <- log(k) + Q * z
-        if (Q > 0) { o <- pgamma(exp(lx), k, log.p = TRUE); i <- lx < -700; o[i] <- k * lx[i] - lgamma(k + 1); o }
-        else pgamma(exp(lx), k, lower.tail = FALSE, log.p = TRUE) }
+      # x = k exp(Qz) underflows to 0 when lx = log(k) + Qz < -700; the gamma tail is then evaluated from
+      # P(X <= x) = x^k / Gamma(k + 1) on the log scale.  For Q < 0 the upper tail is needed, and without this
+      # branch G was returned as exactly 1 (fixed in 0.4.2).
+      lFz <- function(z) { lx <- log(k) + Q * z; i <- lx < -700
+        if (Q > 0) { o <- pgamma(exp(lx), k, log.p = TRUE); o[i] <- k * lx[i] - lgamma(k + 1); o }
+        else { o <- pgamma(exp(lx), k, lower.tail = FALSE, log.p = TRUE); o[i] <- log1p(-exp(k * lx[i] - lgamma(k + 1))); o } }
+      Fz <- function(z) exp(lFz(z))
       list(F = Fz, lF = lFz, lf = function(z) log(abs(Q)) + k * log(k) + k * (Q * z - exp(Q * z)) - lgamma(k),
            q = qz, psi = function(z) (exp(Q * z) - 1) / Q, zlim = c(qz(1e-12), qz(1 - 1e-12)))
     }

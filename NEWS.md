@@ -1,3 +1,15 @@
+# latentcure 0.4.2
+
+* Generalized-gamma latency with shape Q < 0: the latency distribution function is now computed on the log
+  scale where k exp(Qz) underflows (log(k) + Qz < -700). Version 0.4.1 returned G = 1 exactly in that region,
+  which inflated the dispersed log-likelihood at extreme parameter values (for example, a log-likelihood of +59
+  against -37.5 under the Poisson model for 50 observations). On identical simulated data sets (lognormal
+  latency, n = 50, generalized-gamma fit) the share of likelihood-ratio statistics above 20 fell from 4-13% to
+  0%. The clinical fits of the accompanying paper are unchanged.
+* `followup_inflation()`: the column `sd_per_patient` is renamed `sd_coef` (asymptotic standard-deviation
+  coefficient of the cure-fraction estimator, so that SE is approximately sd_coef / sqrt(n)).
+* Regression tests for the generalized-gamma upper tail.
+
 # latentcure 0.4.1
 
 * The term theta0 * G is formed on the log scale. In 0.4.0 the latency distribution function G could underflow to zero at extreme parameter values, which removed the survival term from the log-likelihood and could give spurious likelihood values far from the maximum.

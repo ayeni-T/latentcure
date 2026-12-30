@@ -24,12 +24,14 @@
 #' @param dist latency distribution.
 #' @param law \code{"poisson"} or \code{"nb"} (dispersion also estimated).
 #' @param Q generalized-gamma shape (treated as known) for \code{dist = "gengamma"}.
-#' @return data frame with the asymptotic SD of the cure fraction per patient and the inflation factor.
+#' @return data frame with \code{sd_coef}, the asymptotic standard-deviation coefficient of the cure-fraction
+#'   estimator (its standard error is approximately \code{sd_coef} divided by \eqn{\sqrt{n}}), and the inflation
+#'   factor \code{IF}.
 #' @export
 followup_inflation <- function(p0, u_tau, dist = "weibull", law = "poisson", Q = NULL) {
   full <- .Vp0(p0, 1, dist, law, Q)
   v <- vapply(u_tau, function(u) .Vp0(p0, u, dist, law, Q), numeric(1))
-  data.frame(p0 = p0, u_tau = u_tau, sd_per_patient = sqrt(v), IF = sqrt(v / full))
+  data.frame(p0 = p0, u_tau = u_tau, sd_coef = sqrt(v), IF = sqrt(v / full))
 }
 
 #' Follow-up check for a fitted model

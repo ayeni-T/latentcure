@@ -1,15 +1,17 @@
 R version 4.4.3 (2025-02-28)
 Platform: x86_64-conda-linux-gnu
-Running under: Ubuntu 24.04.5 LTS
+Running under: Ubuntu 24.04.4 LTS
 
 Matrix products: default
-BLAS/LAPACK: libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+BLAS/LAPACK: /home/user/t/tayeni2/a2_env/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
 
 locale:
- [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
- [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
- [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
-[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 time zone: Etc/UTC
 tzcode source: system (glibc)
@@ -18,7 +20,8 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] KMsurv_0.1-6     survival_3.8-12  latentcure_0.4.1
+[1] survival_3.8-12  latentcure_0.4.2
 
 loaded via a namespace (and not attached):
-[1] compiler_4.4.3 Matrix_1.7-6   splines_4.4.3  grid_4.4.3     lattice_0.23-1
+[1] compiler_4.4.3 Matrix_1.7-6   tools_4.4.3    splines_4.4.3  grid_4.4.3    
+[6] lattice_0.23-1

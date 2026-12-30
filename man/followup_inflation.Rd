@@ -18,7 +18,9 @@ followup_inflation(p0, u_tau, dist = "weibull", law = "poisson", Q = NULL)
 \item{Q}{generalized-gamma shape (treated as known) for \code{dist = "gengamma"}.}
 }
 \value{
-data frame with the asymptotic SD of the cure fraction per patient and the inflation factor.
+data frame with \code{sd_coef}, the asymptotic standard-deviation coefficient of the cure-fraction
+  estimator (its standard error is approximately \code{sd_coef} divided by \eqn{\sqrt{n}}), and the inflation
+  factor \code{IF}.
 }
 \description{
 \eqn{\mathrm{IF}(u_\tau) = \{V(p_0,u_\tau)/V(p_0,1)\}^{1/2}}, where \eqn{u_\tau = G(\tau)} is the share of the

@@ -1,0 +1,2 @@
+"dataset","latency","LRT","p_asym","p_boot","B_used","B_requested","boot_at_bound","seconds"
+"E1684","weibull",23.5550509048104,1.21390349551415e-06,5e-04,1999,1999,0.000500250125062531,356.377

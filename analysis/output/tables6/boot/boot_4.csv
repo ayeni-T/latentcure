@@ -1,0 +1,2 @@
+"dataset","latency","LRT","p_asym","p_boot","B_used","B_requested","boot_at_bound","seconds"
+"BMT","gengamma",8.88803697307594e-10,0.999976212818425,0.9915,1999,1999,0.0450225112556278,976.333

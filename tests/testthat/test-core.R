@@ -7,7 +7,7 @@ test_that("closed-form bound matches the table values", {
 test_that("follow-up inflation reproduces the Weibull table (p0 = 0.4)", {
   f <- followup_inflation(0.4, c(0.8, 0.9, 0.95), "weibull")
   expect_equal(round(f$IF, 2), c(2.04, 1.33, 1.12))
-  expect_equal(round(f$sd_per_patient, 3), c(0.997, 0.651, 0.547))
+  expect_equal(round(f$sd_coef, 3), c(0.997, 0.651, 0.547))
 })
 
 test_that("Poisson and nb cure fractions agree on simulated Poisson data", {
@@ -131,4 +131,23 @@ test_that("profile interval contains the estimate and is close to Wald in a larg
   expect_true(pc$profile_lower < pc$estimate && pc$estimate < pc$profile_upper)
   expect_equal(pc$profile_lower, pc$wald_lower, tolerance = 0.02)
   expect_equal(pc$profile_upper, pc$wald_upper, tolerance = 0.02)
+})
+
+test_that("generalized-gamma upper tail does not underflow for Q < 0 (0.4.2)", {
+  L <- latentcure:::.lat("gengamma", -54.29)
+  z <- 74                                        # log(k) + Q z < -700, where 0.4.1 returned G = 1
+  k <- 1 / 54.29^2; lx <- log(k) - 54.29 * z
+  expect_equal(L$F(z), 1 - exp(k * lx - lgamma(k + 1)), tolerance = 1e-10)
+  expect_lt(L$F(z), 0.9)
+  zz <- seq(-3, 3, by = 0.5)                     # agrees with pgamma where no underflow occurs
+  expect_equal(L$F(zz), pgamma(k * exp(-54.29 * zz), k, lower.tail = FALSE), tolerance = 1e-10)
+})
+
+test_that("dispersed generalized-gamma fit is not inflated by the tail underflow (0.4.2)", {
+  set.seed(20261222 + 100000 * 4 + 10000 * 49 + 3)
+  d <- rcure(50, 0.2, 0, "lognormal", 0, 1 / 1.5, 0.9)
+  F1 <- survival::Surv(time, status) ~ 1
+  f0 <- fit_cure(F1, data = d, dist = "gengamma", law = "poisson", starts = 4)
+  f1 <- fit_cure(F1, data = d, dist = "gengamma", law = "nb", starts = 4, init = c(0.01, f0$par))
+  expect_lt(f1$loglik - f0$loglik, 5)          # 0.4.1: 96.5 (log-likelihood +59 against -37.5)
 })

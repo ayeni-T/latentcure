@@ -53,23 +53,23 @@ cure_n(p0 = c(0.30, 0.45), u_tau = 0.9)                              # two-arm s
 
 The `analysis/` folder holds the scripts that reproduce every table and figure of
 
-> Ayeni, T. M., Zhao, Y. and Nadarajah, S. Near-redundancy and cure-fraction inference in latent-cause survival models: implications for clinical trial design. (Manuscript in preparation.)
+> Ayeni, T. M., Zhao, Y. and Nadarajah, S. How much follow-up does a cure fraction need? Near-redundancy and trial design in promotion-time cure models. (Manuscript in preparation.)
 
-Scripts `01`–`07` produce the theory tables, the main simulation studies (S, D, L, B, X), the real-data analyses and the bootstrap tests (latentcure 0.3.0); scripts `08`–`11` produce the checks of numerical bounds, bootstrap diagnostics and the efficient-score test (studies N, T, Z) and the profile-likelihood intervals (latentcure 0.4.0); scripts `12`–`13` compare 0.4.0 with 0.4.1 and recompute the profiles under 0.4.1; script `14` draws Figures 1–4; scripts `15`–`19` validate version 0.4.1 against the earlier versions and re-run the generalized-gamma scenarios of study X (Table B9 of the paper).
+Every simulation study and clinical analysis was run with latentcure 0.4.2, with the same seeds as the earlier rounds, so all tables come from one package version. `sim6.R`, `real6.R` and `boot6.R` produce the results on a SLURM cluster; `summarise6.py` and `theory6_extra.R` summarise them; `make_tables6.py` and `make_figures6.R` build every table and figure of the paper and its supplement; `check_numbers6.py` checks the numbers in the text against the results; `compare6.R` compares the results with those of the earlier versions on identical data. The scripts of the earlier rounds (versions 0.3.0 to 0.4.1) remain in the history of this repository at tag `v0.4.1`.
 
 See `analysis/README.md`.
 
 ## Interpretation
 
 - The cure fraction describes time beyond the end of follow-up, so it depends on how the latency is extrapolated. Fit several latencies and report finite-time contrasts beside the cure fraction.
-- The efficient information about the latent-count parameter is a small fraction of its known-latency value (about 3–5% for Weibull and lognormal latency) and is zero to first order under log-logistic latency. A dispersion estimate that ends at its numerical range (`rho_at_bound`) should not be interpreted.
+- The efficient information about the latent-count parameter is a small fraction of its known-latency value (about 3–5% for Weibull and lognormal latency with complete data, and below 1% when follow-up covers 80% of the latency distribution) and is zero to first order under log-logistic latency. A dispersion estimate that ends at its numerical range (`rho_at_bound`) should not be interpreted.
 - An undefined efficient-score statistic (non-positive estimated efficient information) is an inconclusive result, not a non-rejection.
 
 ## Citation
 
 If you use latentcure, please cite the accompanying paper (full citation on publication) and the package:
 
-> Ayeni, T. M., Zhao, Y. and Nadarajah, S. (2026). latentcure: Identifiability Diagnostics and Design for Latent-Cause Cure Models (R package), version 0.4.1. https://github.com/ayeni-T/latentcure
+> Ayeni, T. M., Zhao, Y. and Nadarajah, S. (2026). latentcure: Identifiability Diagnostics and Design for Latent-Cause Cure Models (R package), version 0.4.2. https://github.com/ayeni-T/latentcure
 
 ## Data
 

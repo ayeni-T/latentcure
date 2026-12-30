@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "latentcure: Identifiability Diagnostics and Design for Latent-Cause Cure Models"
-version: 0.4.1
-date-released: 2026-12-24
+version: 0.4.2
+date-released: 2026-12-29
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ayeni-T/latentcure"
 authors:
